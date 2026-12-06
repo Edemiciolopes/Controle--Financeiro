@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle Financeiro Familiar — Fintech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-[#18372e] antialiased selection:bg-[#dcf18b] selection:text-[#18372e]">
+
+  <header class="border-b border-[#dce2d9] bg-white/75 backdrop-blur-sm sticky top-0 z-10">
+    <div class="max-w-[1240px] mx-auto px-5 md:px-8 py-4 flex items-center justify-between gap-4">
+      <a href="#overview" class="font-display text-lg md:text-xl font-extrabold tracking-tight leading-tight">
+        Controle Financeiro Familiar<span class="text-[#87a461]">.</span>
+      </a>
+
+      <nav aria-label="Navegação principal" class="hidden lg:flex items-center gap-7 text-sm font-medium text-[#18372e]">
+        <a href="#overview" class="hover:text-[#235c45] hover:underline underline-offset-4">Visão geral</a>
+        <a href="#transactions" class="hover:text-[#235c45] hover:underline underline-offset-4">Movimentações</a>
+        <a href="#goals" class="hover:text-[#235c45] hover:underline underline-offset-4">Economia &amp; metas</a>
+        <a href="#investments" class="hover:text-[#235c45] hover:underline underline-offset-4">Investimentos</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <span id="familyName" class="text-xs text-[#64716a] max-w-[180px] truncate">Seu planejamento familiar</span>
+        <button type="button" id="register" class="bg-[#235c45] hover:bg-[#18372e] text-white text-xs md:text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors">
+          Inscrever família
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="overview" class="max-w-[1240px] mx-auto px-5 md:px-8 py-8 md:py-12">
+
+    <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 reveal">
+      <div>
+        <span class="inline-block text-[11px] font-bold uppercase tracking-[2px] text-[#235c45]">
+          Pequenos passos. Mais tranquilidade.
+        </span>
+        <h1 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold tracking-[-1.5px] leading-tight my-2 text-[#18372e]">
+          Seu dinheiro, com propósito.
+        </h1>
+        <p id="reportSubtitle" class="text-sm md:text-base text-[#64716a]">
+          Organize o presente. Guarde um pouco para o futuro.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-end gap-3">
+        <div>
+          <label for="reportType" class="block text-[10px] font-bold tracking-wider uppercase text-[#64716a] mb-1.5">
+            Relatório
+          </label>
+          <select id="reportType" class="px-3.5 py-2.5 text-sm bg-white border border-[#dce2d9] rounded-lg text-[#18372e]">
+            <option value="monthly" selected>Mensal</option>
+            <option value="annual">Anual</option>
+          </select>
+        </div>
+        <div id="monthField">
+          <label for="month" class="block text-[10px] font-bold tracking-wider uppercase text-[#64716a] mb-1.5">
+            Mês de referência
+          </label>
+          <input type="month" id="month" required class="px-3.5 py-2 text-sm bg-white border border-[#dce2d9] rounded-lg text-[#18372e]">
+        </div>
+        <div id="yearField" class="hidden">
+          <label for="year" class="block text-[10px] font-bold tracking-wider uppercase text-[#64716a] mb-1.5">
+            Ano de referência
+          </label>
+          <input type="number" id="year" min="1900" max="9999" step="1" required class="w-28 px-3.5 py-2 text-sm bg-white border border-[#dce2d9] rounded-lg text-[#18372e]">
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Resumo financeiro do período" class="grid grid-cols-1 md:grid-cols-12 bg-[#235c45] text-white rounded-2xl overflow-hidden shadow-sm reveal">
+      <div class="md:col-span-5 p-6 md:p-8 border-b md:border-b-0 md:border-r border-white/15">
+        <span class="block text-xs md:text-sm text-[#d1e1d7]">Saldo disponível no período</span>
+        <div id="balance" class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#dcf18b] my-2.5">
+          R$ 0,00
+        </div>
+        <small class="text-xs text-[#d1e1d7]">Receitas − despesas − valores guardados</small>
+      </div>
+
+      <div class="md:col-span-4 p-6 md:p-8 border-b md:border-b-0 md:border-r border-white/15">
+        <span class="block text-xs md:text-sm text-[#d1e1d7]">Receitas da família</span>
+        <div id="income" class="font-display text-2xl sm:text-3xl font-bold tracking-tight my-2.5">
+          R$ 0,00
+        </div>
+        <small class="text-xs text-[#d1e1d7]">Entradas registradas no período</small>
+      </div>
+
+      <div class="md:col-span-3 p-6 md:p-8">
+        <span class="block text-xs md:text-sm text-[#d1e1d7]">Despesas do período</span>
+        <div id="expense" class="font-display text-2xl sm:text-3xl font-bold tracking-tight my-2.5">
+          R$ 0,00
+        </div>
+        <small class="text-xs text-[#d1e1d7]">Um olhar atento aos seus gastos</small>
+      </div>
+    </section>
+
+    <section aria-label="Economias do período" class="mt-6 pt-5 border-t border-[#dce2d9] flex flex-wrap gap-6 md:gap-12 text-xs text-[#64716a]">
+      <div>
+        Economia para metas
+        <strong id="savedTotal" class="block text-base font-bold text-[#18372e] mt-1">R$ 0,00</strong>
+      </div>
+      <div>
+        Aportes em investimentos
+        <strong id="periodInvestment" class="block text-base font-bold text-[#18372e] mt-1">R$ 0,00</strong>
+      </div>
+      <div>
+        Pagamentos de dívidas <span class="text-[11px]">(incluídos nas despesas)</span>
+        <strong id="debtTotal" class="block text-base font-bold text-[#18372e] mt-1">R$ 0,00</strong>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 mt-10 reveal">
+      <section id="transactions" class="lg:col-span-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <h2 class="font-display text-xl font-bold tracking-tight text-[#18372e]">Movimentações</h2>
+          <button type="button" id="newTransaction" class="bg-[#235c45] hover:bg-[#18372e] text-white text-xs md:text-sm font-semibold px-4 py-2.5 rounded-lg transition-colors">
+            + Novo lançamento
+          </button>
+        </div>
+
+        <div class="bg-white/90 border border-[#dce2d9] rounded-xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left text-sm">
+              <thead>
+                <tr class="border-b border-[#dce2d9] bg-[#f6f7f2]/70 text-[10px] font-bold uppercase tracking-wider text-[#64716a]">
+                  <th class="py-3.5 px-5">Descrição / categoria</th>
+                  <th class="py-3.5 px-4">Data</th>
+                  <th class="py-3.5 px-5 text-right">Valor</th>
+                  <th class="py-3.5 px-3 text-right" aria-label="Ações"></th>
+                </tr>
+              </thead>
+              <tbody id="transactionsBody" class="divide-y divide-[#dce2d9]"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mt-4 text-xs text-[#64716a]">
+          <span id="recordCount">0 lançamento(s)</span>
+          <span>O relatório inclui as movimentações do período selecionado, as metas e os investimentos acumulados.</span>
+        </div>
+
+        <section id="annualSection" class="hidden mt-8">
+          <div class="mb-4">
+            <h2 class="font-display text-xl font-bold tracking-tight text-[#18372e]">Resumo mês a mês</h2>
+          </div>
+          <div class="bg-white/90 border border-[#dce2d9] rounded-xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr class="border-b border-[#dce2d9] bg-[#f6f7f2]/70 text-[10px] font-bold uppercase tracking-wider text-[#64716a]">
+                    <th class="py-3 px-4">Mês</th>
+                    <th class="py-3 px-4 text-right">Receitas</th>
+                    <th class="py-3 px-4 text-right">Despesas</th>
+                    <th class="py-3 px-4 text-right">Guardado*</th>
+                    <th class="py-3 px-4 text-right">Saldo</th>
+                  </tr>
+                </thead>
+                <tbody id="annualBody" class="divide-y divide-[#dce2d9]"></tbody>
+              </table>
+            </div>
+          </div>
+          <p class="text-xs text-[#64716a] mt-2">*Aportes para metas e investimentos. Saldo = receitas − despesas − guardado.</p>
+        </section>
+      </section>
+
+      <aside class="lg:col-span-4 lg:border-l lg:border-[#dce2d9] lg:pl-8 space-y-10">
+        <section id="goals">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <h2 class="font-display text-xl font-bold tracking-tight text-[#18372e]">Economia que vira futuro</h2>
+            <button type="button" id="newGoal" class="text-xs font-bold text-[#235c45] hover:underline">+ Nova meta</button>
+          </div>
+          <span class="block text-xs text-[#64716a] mb-3">Metas e aportes acumulados · todos os períodos</span>
+          <div id="goalList" class="divide-y divide-[#dce2d9]"></div>
+        </section>
+
+        <section id="investments" class="pt-6 border-t border-[#dce2d9]">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-display text-xl font-bold tracking-tight text-[#18372e]">Meus investimentos</h2>
+            <button type="button" id="newInvestment" class="text-xs font-bold text-[#235c45] hover:underline">+ Registrar</button>
+          </div>
+          <div id="investmentTotal" class="font-display text-3xl font-bold tracking-tight text-[#18372e] mt-3">R$ 0,00</div>
+          <span class="block text-xs text-[#64716a] mt-1 mb-3">Total de aportes registrados · todos os períodos</span>
+          <div id="investmentList" class="divide-y divide-[#dce2d9]"></div>
+          <p class="text-xs text-[#64716a] mt-3">Registre poupança, Tesouro Direto, CDB ou outros investimentos.</p>
+        </section>
+      </aside>
+    </div>
+
+    <section class="mt-12 p-7 md:p-9 bg-[#e9eddf]/95 rounded-2xl grid grid-cols-1 md:grid-cols-2 gap-8 items-center reveal">
+      <div>
+        <span class="inline-block text-[11px] font-bold uppercase tracking-[2px] text-[#235c45]">
+          O começo de uma nova relação
+        </span>
+        <h2 class="font-display text-2xl md:text-3xl font-extrabold tracking-tight text-[#18372e] my-2.5 leading-snug">
+          Economizar também é<br>cuidar da sua família.
+        </h2>
+        <p class="text-sm text-[#52614d] leading-relaxed">
+          Não precisa começar com muito. Precisa começar com um plano que caiba na sua realidade.
+        </p>
+      </div>
+
+      <ol class="list-decimal pl-5 space-y-2.5 text-sm text-[#18372e] marker:text-[#235c45] marker:font-bold">
+        <li><strong>Conheça seus gastos.</strong> Registre as entradas e saídas.</li>
+        <li><strong>Olhe para as dívidas.</strong> Avalie juros e negocie antes de comprometer novos recursos.</li>
+        <li><strong>Defina uma meta possível.</strong> Separe um valor sem prejudicar as despesas essenciais.</li>
+        <li><strong>Entenda antes de investir.</strong> Compare riscos, liquidez, taxas e garantias.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="max-w-[1240px] mx-auto px-5 md:px-8 py-8 border-t border-[#dce2d9] text-xs text-[#64716a] flex flex-col sm:flex-row items-center justify-between gap-4">
+    <span class="font-semibold text-[#18372e]">Controle Financeiro Familiar © 2026</span>
+    <span>Planejamento financeiro pessoal e familiar</span>
+  </footer>
+
+  <dialog id="registrationModal" aria-labelledby="registrationTitle" class="border border-[#dce2d9] rounded-2xl max-w-md w-[calc(100%-32px)] p-7 bg-[#f6f7f2] text-[#18372e]">
+    <form id="registrationForm">
+      <span class="inline-block text-[11px] font-bold uppercase tracking-[2px] text-[#235c45]">Um plano feito em família</span>
+      <h2 id="registrationTitle" class="font-display text-xl font-bold mt-2 mb-2">Inscrever sua família</h2>
+      <p class="text-xs text-[#64716a] mb-4">Identifique seu planejamento e acompanhe relatórios mensais e anuais.</p>
+
+      <label for="familyInput" class="block text-xs font-semibold mt-3 mb-1.5">Nome da família</label>
+      <input id="familyInput" required maxlength="60" placeholder="Ex.: Família Oliveira" autocomplete="off" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#c9d3c5] rounded-lg">
+
+      <label for="responsibleInput" class="block text-xs font-semibold mt-3 mb-1.5">Nome do responsável (opcional)</label>
+      <input id="responsibleInput" maxlength="60" placeholder="Como podemos chamar você?" autocomplete="off" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#c9d3c5] rounded-lg">
+
+      <label class="flex items-start gap-2.5 text-xs font-normal leading-relaxed mt-4">
+        <input type="checkbox" id="localConsent" required class="mt-0.5">
+        <span>Confirmo o cadastro deste planejamento familiar neste navegador.</span>
+      </label>
+
+      <div class="flex justify-end gap-2.5 mt-6">
+        <button type="button" id="cancelRegistration" class="px-4 py-2.5 text-xs font-semibold border border-[#cbd5cb] rounded-lg">Cancelar</button>
+        <button type="submit" class="px-4 py-2.5 text-xs font-semibold bg-[#235c45] text-white rounded-lg">Salvar inscrição</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modal" aria-labelledby="modalTitle" class="border border-[#dce2d9] rounded-2xl max-w-md w-[calc(100%-32px)] p-7 bg-[#f6f7f2] text-[#18372e]">
+    <form id="form">
+      <h2 id="modalTitle" class="font-display text-xl font-bold mb-4">Novo lançamento</h2>
+
+      <label for="description" id="descriptionLabel" class="block text-xs font-semibold mt-3 mb-1.5">Descrição</label>
+      <input id="description" required maxlength="80" placeholder="Ex.: Mercado da semana" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#c9d3c5] rounded-lg">
+
+      <div id="typeField">
+        <label for="type" class="block text-xs font-semibold mt-3 mb-1.5">Tipo de lançamento</label>
+        <select id="type" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#c9d3c5] rounded-lg">
+          <option value="expense">Despesa</option>
+          <option value="income">Receita</option>
+        </select>
+      </div>
+
+      <div id="categoryField">
+        <label for="category" class="block text-xs font-semibold mt-3 mb-1.5">Categoria</label>
+        <select id="category" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#c9d3c5] rounded-lg">
+          <option>Alimentação</option>
+          <option>Moradia</option>
+          <option>Transporte</option>
+          <option>Saúde</option>
+          <option>Educação</option>
+          <option>Dívidas</option>
+          <option>Lazer</option>
+          <option>Salário</option>
+          <option>Outros</option>
+        </select>
+      </div>
+
+      <div id="investmentField" class="hidden">
+        <label for="investmentType" class="block text-xs font-semibold mt-3 mb-1.5">Modalidade</label>
+        <select id="investmentType" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#c9d3c5] rounded-lg">
+          <option>Poupança</option>
+          <option>Tesouro Direto</option>
+          <option>CDB</option>
+          <option>Outros investimentos</option>
+        </select>
+      </div>
+
+      <label for="value" id="valueLabel" class="block text-xs font-semibold mt-3 mb-1.5">Valor (R$)</label>
+      <input id="value" type="number" min="0.01" max="999999999" step="0.01" required placeholder="0,00" class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#c9d3c5] rounded-lg">
+
+      <label for="date" id="dateLabel" class="block text-xs font-semibold mt-3 mb-1.5">Data</label>
+      <input id="date" type="date" required class="w-full px-3.5 py-2.5 text-sm bg-white border border-[#c9d3c5] rounded-lg">
+
+      <p id="formHint" class="text-xs text-[#64716a] mt-3"></p>
+
+      <div class="flex justify-end gap-2.5 mt-6">
+        <button type="button" id="cancel" class="px-4 py-2.5 text-xs font-semibold border border-[#cbd5cb] rounded-lg">Cancelar</button>
+        <button type="submit" class="px-4 py-2.5 text-xs font-semibold bg-[#235c45] text-white rounded-lg">Salvar registro</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#18372e] text-white text-xs md:text-sm px-5 py-3 rounded-lg shadow-lg z-20 max-w-[90vw]"></div>
+
+  <script>
+    const $ = id => document.getElementById(id);
+    const money = v => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
+    const today = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    };
+
+    const storageKey = 'reserva-family-v1';
+    let state = { transactions: [], goals: [], investments: [], family: null };
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey));
+      if (saved && Array.isArray(saved.transactions) && Array.isArray(saved.goals) && Array.isArray(saved.investments)) {
+        state = { ...saved, family: saved.family || null };
+      }
+    } catch (e) {}
+
+    $('month').value = today().slice(0, 7);
+    $('year').value = today().slice(0, 4);
+
+    let mode = 'transaction', goalId = null, timer;
+
+    function notify(msg) {
+      $('toast').textContent = msg;
+      $('toast').classList.remove('hidden');
+      clearTimeout(timer);
+      timer = setTimeout(() => $('toast').classList.add('hidden'), 4500);
+    }
+
+    function save() {
+      let persisted = true;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch (e) {
+        persisted = false;
+        notify('Não foi possível salvar no navegador.');
+      }
+      render();
+      return persisted;
+    }
+
+    function text(tag, val, cls) {
+      const el = document.createElement(tag);
+      el.textContent = val;
+      if (cls) el.className = cls;
+      return el;
+    }
+
+    function periodKey() {
+      return $('reportType').value === 'annual' ? String($('year').value) : $('month').value;
+    }
+
+    function periodLabel() {
+      return $('reportType').value === 'annual'
+        ? 'Ano de ' + $('year').value
+        : $('month').value.split('-').reverse().join('/');
+    }
+
+    function totals(rows) {
+      const sum = fn => rows.filter(fn).reduce((s, t) => s + t.value, 0);
+      const income = sum(t => t.type === 'income');
+      const expense = sum(t => t.type === 'expense');
+      const saving = sum(t => t.type === 'saving');
+      const investment = sum(t => t.type === 'investment');
+      return {
+        income,
+        expense,
+        saving,
+        investment,
+        debt: sum(t => t.type === 'expense' && t.category === 'Dívidas'),
+        balance: income - expense - saving - investment
+      };
+    }
+
+    function render() {
+      const annual = $('reportType').value === 'annual';
+      $('monthField').classList.toggle('hidden', annual);
+      $('yearField').classList.toggle('hidden', !annual);
+      $('annualSection').classList.toggle('hidden', !annual);
+
+      $('familyName').textContent = state.family
+        ? (state.family.responsible ? `${state.family.name} · ${state.family.responsible}` : state.family.name)
+        : 'Seu planejamento familiar';
+      $('register').textContent = state.family ? 'Editar inscrição' : 'Inscrever família';
+      $('reportSubtitle').textContent = (state.family ? state.family.name + ' · ' : '') + 'Relatório ' + (annual ? 'anual' : 'mensal') + ' · ' + periodLabel();
+
+      const rows = state.transactions
+        .filter(t => t.date.startsWith(periodKey()))
+        .sort((a, b) => b.date.localeCompare(a.date));
+      const sum = totals(rows);
+
+      $('income').textContent = money(sum.income);
+      $('expense').textContent = money(sum.expense);
+      $('balance').textContent = money(sum.balance);
+      $('savedTotal').textContent = money(sum.saving);
+      $('periodInvestment').textContent = money(sum.investment);
+      $('debtTotal').textContent = money(sum.debt);
+
+      $('transactionsBody').replaceChildren();
+      rows.forEach(t => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-[#f6f7f2]/50';
+        const desc = text('td', t.description, 'py-4 px-5 font-medium text-[#18372e]');
+        desc.append(text('span', t.category, 'block text-xs font-normal text-[#64716a] mt-0.5'));
+
+        const valCls = 'py-4 px-5 text-right font-semibold whitespace-nowrap ' + (t.type === 'income' ? 'text-[#235c45]' : 'text-[#a73e35]');
+        const tdDel = text('td', '', 'py-4 px-3 text-right');
+        const del = text('button', '×', 'text-[#64716a] hover:text-[#a73e35] text-lg px-2');
+        del.type = 'button';
+        del.setAttribute('aria-label', 'Excluir ' + t.description);
+        del.onclick = () => {
+          state.transactions = state.transactions.filter(x => x.id !== t.id);
+          state.investments = state.investments.filter(x => x.id !== t.id);
+          save();
+          notify('Registro removido.');
+        };
+        tdDel.append(del);
+
+        tr.append(
+          desc,
+          text('td', t.date.split('-').reverse().join('/'), 'py-4 px-4 text-[#64716a] whitespace-nowrap'),
+          text('td', (t.type === 'income' ? '+ ' : '− ') + money(t.value), valCls),
+          tdDel
+        );
+        $('transactionsBody').append(tr);
+      });
+
+      if (!rows.length) {
+        const tr = document.createElement('tr');
+        const td = text('td', 'Nenhuma movimentação neste período. Clique em "+ Novo lançamento".', 'py-8 px-4 text-center text-xs text-[#64716a]');
+        td.colSpan = 4;
+        tr.append(td);
+        $('transactionsBody').append(tr);
+      }
+
+      $('recordCount').textContent = rows.length + ' lançamento(s) · ' + periodLabel();
+
+      $('annualBody').replaceChildren();
+      if (annual) {
+        for (let m = 1; m <= 12; m++) {
+          const prefix = $('year').value + '-' + String(m).padStart(2, '0');
+          const s = totals(state.transactions.filter(t => t.date.startsWith(prefix)));
+          const tr = document.createElement('tr');
+          tr.append(text('td', new Intl.DateTimeFormat('pt-BR', { month: 'short' }).format(new Date(2024, m - 1, 1)), 'py-3 px-4 capitalize'));
+          [s.income, s.expense, s.saving + s.investment, s.balance].forEach(v => {
+            tr.append(text('td', money(v), 'py-3 px-4 text-right whitespace-nowrap'));
+          });
+          $('annualBody').append(tr);
+        }
+      }
+
+      $('goalList').replaceChildren();
+      if (!state.goals.length) {
+        $('goalList').append(text('p', 'Crie sua primeira meta para acompanhar a economia da família.', 'py-4 text-xs text-[#64716a]'));
+      }
+      state.goals.forEach(g => {
+        const current = state.transactions.filter(t => t.goalId === g.id).reduce((s, t) => s + t.value, 0);
+        const pct = Math.min(100, (current / g.target) * 100);
+        const article = document.createElement('article');
+        article.className = 'py-4';
+
+        const top = document.createElement('div');
+        top.className = 'flex items-center justify-between gap-2';
+        top.append(
+          text('h3', g.name, 'font-display text-sm font-bold text-[#18372e]'),
+          text('span', Math.round(pct) + '%', 'text-[11px] font-semibold px-2 py-0.5 bg-[#e6ecdf] rounded')
+        );
+
+        const track = document.createElement('div');
+        track.className = 'w-full h-2 bg-[#e1e5dc] rounded-full overflow-hidden my-3';
+        const fill = document.createElement('div');
+        fill.className = 'h-full bg-[#235c45] rounded-full';
+        fill.style.width = pct + '%';
+        track.append(fill);
+
+        const bottom = document.createElement('div');
+        bottom.className = 'flex items-center justify-between text-xs';
+        bottom.append(text('span', pct >= 100 ? 'Meta alcançada!' : 'Faltam ' + money(Math.max(0, g.target - current))));
+        const add = text('button', '+ Guardar', 'font-bold text-[#235c45] hover:underline');
+        add.type = 'button';
+        add.onclick = () => openForm('saving', g.id);
+        bottom.append(add);
+
+        article.append(
+          top,
+          text('p', money(current) + ' de ' + money(g.target) + ' · até ' + g.date.split('-').reverse().join('/'), 'text-xs text-[#64716a] mt-1.5'),
+          track,
+          bottom
+        );
+        $('goalList').append(article);
+      });
+
+      $('investmentTotal').textContent = money(state.investments.reduce((s, i) => s + i.value, 0));
+      $('investmentList').replaceChildren();
+      state.investments.forEach(i => {
+        const row = document.createElement('div');
+        row.className = 'py-3.5 flex items-center justify-between gap-3 text-xs';
+        const desc = text('div', i.name, 'font-semibold text-[#18372e]');
+        desc.append(text('span', i.type + ' · ' + i.date.split('-').reverse().join('/'), 'block font-normal text-[#64716a] mt-0.5'));
+        row.append(desc, text('strong', money(i.value), 'text-sm font-bold text-[#18372e]'));
+        $('investmentList').append(row);
+      });
+    }
+
+    function openForm(next, id = null) {
+      mode = next;
+      goalId = id;
+      $('form').reset();
+      $('description').disabled = next === 'saving';
+      $('description').value = next === 'saving' ? state.goals.find(g => g.id === id).name : '';
+      $('typeField').classList.toggle('hidden', next !== 'transaction');
+      $('categoryField').classList.toggle('hidden', next !== 'transaction');
+      $('investmentField').classList.toggle('hidden', next !== 'investment');
+      $('modalTitle').textContent = {
+        transaction: 'Novo lançamento',
+        goal: 'Nova meta de economia',
+        investment: 'Registrar investimento',
+        saving: 'Guardar para a meta'
+      }[next];
+      $('descriptionLabel').textContent = next === 'goal' ? 'Nome da meta' : next === 'investment' ? 'Nome do investimento' : 'Descrição';
+      $('valueLabel').textContent = next === 'goal' ? 'Valor que deseja alcançar (R$)' : 'Valor (R$)';
+      $('dateLabel').textContent = next === 'goal' ? 'Prazo da meta' : 'Data do lançamento';
+      $('date').value = today();
+      $('formHint').textContent = (next === 'saving' || next === 'investment')
+        ? 'Este valor será descontado do saldo disponível no período.'
+        : (next === 'goal' ? 'Criar uma meta não altera seu saldo.' : 'Registre os valores reais da sua família.');
+      $('modal').showModal();
+    }
+
+    $('newTransaction').onclick = () => openForm('transaction');
+    $('newGoal').onclick = () => openForm('goal');
+    $('newInvestment').onclick = () => openForm('investment');
+    $('cancel').onclick = () => $('modal').close();
+
+    $('reportType').onchange = render;
+    $('month').onchange = () => { if ($('month').validity.valid && $('month').value) render(); };
+    $('year').onchange = () => { if ($('year').validity.valid && $('year').value) render(); };
+
+    $('form').onsubmit = e => {
+      e.preventDefault();
+      const value = Number($('value').value);
+      const date = $('date').value;
+      const description = $('description').value.trim();
+      if (!description || !Number.isFinite(value) || value <= 0 || !date) return;
+
+      const id = globalThis.crypto?.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random();
+      if (mode === 'goal') {
+        state.goals.push({ id, name: description, target: value, date });
+      } else {
+        const type = mode === 'transaction' ? $('type').value : mode;
+        const category = mode === 'investment' ? $('investmentType').value : (mode === 'saving' ? 'Economia / meta' : $('category').value);
+        state.transactions.push({ id, description, value, date, type, category, goalId: mode === 'saving' ? goalId : null });
+        if (mode === 'investment') state.investments.push({ id, name: description, type: category, value, date });
+        $('month').value = date.slice(0, 7);
+        $('year').value = date.slice(0, 4);
+      }
+
+      const persisted = save();
+      $('modal').close();
+      if (persisted) notify('Registro salvo.');
+    };
+
+    $('register').onclick = () => {
+      $('registrationForm').reset();
+      $('familyInput').value = state.family?.name || '';
+      $('responsibleInput').value = state.family?.responsible || '';
+      $('localConsent').checked = Boolean(state.family);
+      $('registrationTitle').textContent = state.family ? 'Editar inscrição da família' : 'Inscrever sua família';
+      $('registrationModal').showModal();
+    };
+
+    $('cancelRegistration').onclick = () => $('registrationModal').close();
+
+    $('registrationForm').onsubmit = e => {
+      e.preventDefault();
+      const name = $('familyInput').value.trim();
+      if (!name) return;
+      state.family = {
+        name,
+        responsible: $('responsibleInput').value.trim(),
+        registeredAt: state.family?.registeredAt || new Date().toISOString()
+      };
+      const persisted = save();
+      $('registrationModal').close();
+      if (persisted) notify('Família cadastrada.');
+    };
+
+    render();
+  </script>
+</body>
+</html>
